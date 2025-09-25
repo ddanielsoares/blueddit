@@ -1,0 +1,930 @@
+/* Reset e configurações base - MOBILE FIRST */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    color: #58a6ff;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-link {
+    color: #e6edf3;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.nav-link:hover {
+    background: #30363d;
+}
+
+.user-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-login, .btn-register {
+    padding: 8px 15px;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    background: transparent;
+    color: #e6edf3;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-register {
+    background: #238636;
+    border-color: #238636;
+}
+
+.btn-login:hover {
+    background: #30363d;
+}
+
+.btn-register:hover {
+    background: #2ea043;
+}
+
+/* Conteúdo Principal */
+.main-content {
+    flex: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 15px;
+    width: 100%;
+}
+
+/* Post */
+.post {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.post-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: #7d8590;
+}
+
+.post-author {
+    color: #58a6ff;
+    font-weight: bold;
+}
+
+.post-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #e6edf3;
+}
+
+.post-content {
+    margin-bottom: 20px;
+}
+
+.post-content p {
+    margin-bottom: 10px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    color: #7d8590;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.action-btn:hover {
+    background: #30363d;
+    color: #e6edf3;
+}
+
+/* Seção de Comentários */
+.comments-section {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.comments-section h3 {
+    margin-bottom: 15px;
+    color: #e6edf3;
+}
+
+.new-comment {
+    margin-bottom: 20px;
+}
+
+.comment-input {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    color: #e6edf3;
+    padding: 10px;
+    margin-bottom: 10px;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.btn-submit {
+    background: #238636;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: #2ea043;
+}
+
+/* Lista de Comentários */
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comment {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.comment.reply {
+    margin-left: 20px;
+    background: #161b22;
+}
+
+.comment-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.comment-author {
+    color: #58a6ff;
+    font-weight: bold;
+}
+
+.comment-time {
+    color: #7d8590;
+}
+
+.comment-content {
+    margin-bottom: 10px;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.comment-actions .action-btn {
+    font-size: 0.8rem;
+    padding: 3px 8px;
+}
+
+/* Respostas ocultas */
+.replies.hidden {
+    display: none;
+}
+
+.expand::after {
+    content: "+";
+    margin-left: 5px;
+}
+
+.expand.expanded::after {
+    content: "-";
+}
+
+/* Sidebar (oculta em mobile) */
+.sidebar {
+    display: none;
+}
+
+/* ================================================== */
+/* MEDIA QUERIES - TELAS MAIORES */
+/* ================================================== */
+
+/* Tablet (768px pra cima) */
+@media (min-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .main-content {
+        padding: 30px 20px;
+    }
+    
+    .post-actions {
+        flex-wrap: nowrap;
+    }
+}
+
+/* Desktop (1024px pra cima) */
+@media (min-width: 1024px) {
+    .container {
+        flex-direction: row;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .main-content {
+        flex: 1;
+        max-width: none;
+        padding: 30px;
+    }
+    
+    .sidebar {
+        display: block;
+        width: 300px;
+        padding: 30px 20px;
+        background: #161b22;
+        border-left: 1px solid #30363d;
+    }
+    
+    .sidebar-section {
+        margin-bottom: 30px;
+    }
+    
+    .sidebar-section h3 {
+        margin-bottom: 15px;
+        color: #58a6ff;
+    }
+    
+    .sidebar-section ul {
+        padding-left: 20px;
+    }
+    
+    .sidebar-section li {
+        margin-bottom: 8px;
+    }
+    
+    .btn-join {
+        width: 100%;
+        padding: 10px;
+        background: #238636;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    
+    .btn-join:hover {
+        background: #2ea043;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.comment {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ==================================================
+   SIDEBAR DE POSTS RECOMENDADOS
+   ================================================== */
+
+.posts-sidebar {
+    display: none; /* Oculta no mobile por padrão */
+}
+
+.sidebar-posts {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.sidebar-posts h3 {
+    color: #58a6ff;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+}
+
+.post-preview {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.post-preview:hover {
+    border-color: #58a6ff;
+    transform: translateX(5px);
+}
+
+.post-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+}
+
+.community-badge {
+    background: #238636;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+}
+
+.post-preview-title {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #e6edf3;
+    line-height: 1.3;
+}
+
+.post-preview-excerpt {
+    font-size: 0.8rem;
+    color: #7d8590;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.post-preview-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 0.7rem;
+    color: #7d8590;
+}
+
+/* Posts para versão mobile (aparecem no final) */
+.mobile-posts {
+    display: none;
+}
+
+/* ==================================================
+   AJUSTES NO LAYOUT PRINCIPAL PARA DESKTOP
+   ================================================== */
+
+@media (min-width: 1024px) {
+    .container {
+        display: grid;
+        grid-template-columns: 300px 1fr 300px;
+        grid-template-areas: 
+            "header header header"
+            "posts main sidebar"
+            "posts main sidebar";
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .header {
+        grid-area: header;
+        background: #161b22;
+        border-bottom: 1px solid #30363d;
+        padding: 15px 0;
+    }
+
+    .header-content {
+        max-width: none;
+        margin: 0;
+        padding: 0 20px;
+    }
+
+    .main-content {
+        grid-area: main;
+        padding: 20px 0;
+        margin: 0;
+    }
+
+    .posts-sidebar {
+        grid-area: posts;
+        display: block;
+        padding: 20px 0;
+    }
+
+    .sidebar {
+        grid-area: sidebar;
+        display: block;
+        padding: 20px 0;
+    }
+
+    /* Ajustes nos posts da sidebar para desktop */
+    .sidebar-posts {
+        position: sticky;
+        top: 100px;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+    }
+}
+
+/* ==================================================
+   SEÇÃO DE POSTS MOBILE (APARECE NO FINAL DA PÁGINA)
+   ================================================== */
+
+.mobile-posts-section {
+    display: block; /* Sempre visível, mas organizada diferente por media query */
+    background: #0d1117;
+    border-top: 1px solid #30363d;
+    padding: 30px 0;
+}
+
+.mobile-posts-title {
+    text-align: center;
+    color: #58a6ff;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #30363d;
+    padding-bottom: 15px;
+}
+
+.mobile-posts-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.mobile-post {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.mobile-post:hover {
+    border-color: #58a6ff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(88, 166, 255, 0.2);
+}
+
+.mobile-post .post-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mobile-post .post-author {
+    color: #58a6ff;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.mobile-post .post-time {
+    color: #7d8590;
+    font-size: 0.8rem;
+}
+
+.mobile-post .post-preview-title {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #e6edf3;
+    line-height: 1.3;
+}
+
+.mobile-post .post-preview-excerpt {
+    font-size: 0.9rem;
+    color: #7d8590;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.mobile-post .post-preview-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.community-tag {
+    background: #1f6feb;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    margin-left: auto;
+}
+
+/* ==================================================
+   AJUSTES ESPECÍFICOS PARA DESKTOP
+   ================================================== */
+
+@media (min-width: 1024px) {
+    .mobile-posts-section {
+        display: none; /* Oculta no desktop - os posts já estão na sidebar */
+    }
+    
+    /* Ajusta o container principal para não incluir a seção mobile */
+    .container {
+        min-height: calc(100vh - 200px); /* Ajusta a altura */
+    }
+}
+
+/* ==================================================
+   MELHORIAS PARA TABLET
+   ================================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .mobile-posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .mobile-post:nth-child(3) {
+        grid-column: 1 / -1;
+        max-width: 50%;
+        justify-self: center;
+    }
+}
+
+/* ==================================================
+   MELHORIAS PARA MOBILE PEQUENO
+   ================================================== */
+
+@media (max-width: 480px) {
+    .mobile-posts-section {
+        padding: 20px 15px;
+    }
+    
+    .mobile-posts-title {
+        font-size: 1.5rem;
+    }
+    
+    .mobile-post {
+        padding: 15px;
+    }
+    
+    .mobile-post .post-preview-title {
+        font-size: 1rem;
+    }
+}
+
+/* ==================================================
+   ANIMAÇÕES ESPECIAIS PARA MOBILE
+   ================================================== */
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-post {
+    animation: slideInUp 0.5s ease;
+}
+
+.mobile-post:nth-child(1) { animation-delay: 0.1s; }
+.mobile-post:nth-child(2) { animation-delay: 0.2s; }
+.mobile-post:nth-child(3) { animation-delay: 0.3s; }
+
+/* ==================================================
+   SISTEMA DE MULTIPLOS POSTS
+   ================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+/* Feed de Posts */
+.feed {
+    width: 100%;
+}
+
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #30363d;
+}
+
+.feed-header h2 {
+    color: #58a6ff;
+    margin: 0;
+}
+
+.btn-new-post {
+    background: #238636;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Post no Feed */
+.post-feed-item {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.post-feed-item:hover {
+    border-color: #58a6ff;
+    transform: translateY(-2px);
+}
+
+.post-feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.post-feed-author {
+    color: #58a6ff;
+    font-weight: bold;
+}
+
+.post-feed-community {
+    background: #1f6feb;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.post-feed-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #e6edf3;
+    line-height: 1.3;
+}
+
+.post-feed-excerpt {
+    color: #7d8590;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.post-feed-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #7d8590;
+}
+
+/* Post Individual (Página Completa) */
+.post-full {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.post-full-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.post-full-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #e6edf3;
+    line-height: 1.3;
+}
+
+.post-full-content {
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.post-full-content p {
+    margin-bottom: 15px;
+}
+
+.btn-back {
+    background: #30363d;
+    color: #e6edf3;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-back:hover {
+    background: #58a6ff;
+}
+
+/* Navegação */
+.nav-link.active {
+    background: #58a6ff;
+    color: #0d1117;
+}
+
+.nav-link.active:hover {
+    background: #79b8ff;
+}
+
+/* ==================================================
+   ESTILOS ESPECÍFICOS PARA COMENTÁRIOS
+   ================================================== */
+
+.no-comments {
+    text-align: center;
+    color: #7d8590;
+    font-style: italic;
+    padding: 40px 20px;
+}
+
+.comment {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.comment:hover {
+    border-color: #58a6ff;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.comment-author {
+    color: #58a6ff;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.comment-time {
+    color: #7d8590;
+    font-size: 0.8rem;
+}
+
+.comment-content {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.comment-content p {
+    margin: 0;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.comment-actions .action-btn {
+    background: transparent;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    color: #7d8590;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.comment-actions .action-btn:hover {
+    background: #30363d;
+    color: #e6edf3;
+}
+
+/* Efeito de destaque para novos comentários */
+.comment.new-comment {
+    animation: highlightComment 2s ease;
+    border-color: #238636;
+}
+
+@keyframes highlightComment {
+    0% {
+        background: rgba(35, 134, 54, 0.1);
+        transform: translateY(-10px);
+    }
+    100% {
+        background: #0d1117;
+        transform: translateY(0);
+    }
+}
+
+/* Melhorias para mobile */
+@media (max-width: 768px) {
+    .comment {
+        padding: 12px;
+    }
+    
+    .comment-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .comment-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

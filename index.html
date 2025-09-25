@@ -1,0 +1,61 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueddit - O Fórum das Conspirações</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">Blueddit</h1>
+                <nav class="nav">
+                    <a href="#" class="nav-link active" data-page="home">Início</a>
+                    <a href="#" class="nav-link" data-page="popular">Popular</a>
+                    <a href="#" class="nav-link" data-page="comunidades">Comunidades</a>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn-login">Entrar</button>
+                    <button class="btn-register">Registrar</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Página Inicial (Lista de Posts) -->
+        <main class="main-content" id="home-page">
+            <section class="feed">
+                <div class="feed-header">
+                    <h2>Posts Recentes</h2>
+                    <button class="btn-new-post">+ Novo Post</button>
+                </div>
+                
+                <div class="posts-feed" id="posts-container">
+                    <!-- Posts serão carregados via JavaScript -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Página de Post Individual (inicialmente oculta) -->
+        <main class="main-content hidden" id="post-page">
+            <div class="post-full" id="post-full-content">
+                <!-- Conteúdo do post individual será carregado aqui -->
+            </div>
+        </main>
+
+        <!-- Sidebars -->
+        <aside class="sidebar">
+            <!-- Sidebar da comunidade -->
+        </aside>
+
+        <aside class="posts-sidebar">
+            <!-- Sidebar de posts recomendados -->
+        </aside>
+    </div>
+
+    <script src="data/posts.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
